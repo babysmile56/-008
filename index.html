@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="th">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>หน้าแรก | เที่ยวบ้านเรา</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .slideshow {
+            position: relative;
+            width: 100%;
+            margin: 20px auto;
+            overflow: hidden;
+            border-radius: 12px;
+        }
+
+        .slide {
+            display: none;
+            width: 100%;
+            height: 450px;
+            object-fit: cover;
+        }
+
+        .slide.active {
+            display: block;
+        }
+
+        .slideshow button {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0,0,0,0.6);
+            color: white;
+            border: none;
+            padding: 15px;
+            font-size: 22px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        .prev {
+            left: 10px;
+        }
+
+        .next {
+            right: 10px;
+        }
+
+        .slide-dots {
+            text-align: center;
+            margin: 10px;
+        }
+
+        .dot {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            margin: 5px;
+            background: #bbb;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        .dot.active {
+            background: #028C6A;
+        }
+
+        @media (max-width: 600px) {
+            .slide {
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <p class="site-name">เที่ยวบ้านเรา</p>
+        <nav aria-label="เมนูหลัก">
+            <ul>
+                <li><a href="index.html">หน้าแรก</a></li>
+                <li><a href="places.html">ที่เที่ยว</a></li>
+                <li><a href="food.html">อาหาร</a></li>
+                <li><a href="plan.html">วางแผนเที่ยว</a></li>
+                <li><a href="travel.html">ข้อมูลการเดินทาง</a></li>
+                <li><a href="member.html">สมาชิก</a></li>
+       </nav>
+    </header>
+
+    <main>
+        <h1>เที่ยวบ้านเราในหนึ่งวัน</h1>
+        <p>ชวนเดินกินตลาด ชิมอาหารพื้นถิ่น และทักทายคนในชุมชน</p>
+
+        <!-- สไลด์รูปภาพหน้าแรก -->
+        <div class="slideshow">
+
+            <img class="slide active"
+                 src="images/pic1.png"
+                 alt="ภาพสถานที่ท่องเที่ยว">
+
+            <img class="slide"
+                 src="images/aomanow.jpg"
+                 alt="อ่าวมะนาว">
+
+            <img class="slide"
+                 src="images/KLM.jpg"
+                 alt="สถานที่ท่องเที่ยว 3">
+
+            <img class="slide"
+                 src="images/Kaow.jpg"
+                 alt="เขาช่องกระจก">
+
+            <img class="slide"
+                 src="images/sapanpla.jpg"
+                 alt="สะพานปลา">
+
+            <button class="prev" onclick="changeSlide(-1)">❮</button>
+            <button class="next" onclick="changeSlide(1)">❯</button>
+
+        </div>
+
+        <!-- จุดแสดงลำดับรูป -->
+        <div class="slide-dots">
+            <span class="dot active" onclick="currentSlide(0)"></span>
+            <span class="dot" onclick="currentSlide(1)"></span>
+            <span class="dot" onclick="currentSlide(2)"></span>
+            <span class="dot" onclick="currentSlide(3)"></span>
+            <span class="dot" onclick="currentSlide(4)"></span>
+        </div>
+
+        <section class="card">
+            <h2>เริ่มจากจุดที่คุณสนใจ</h2>
+            <p>เลือกสถานที่ที่อยากไป แล้วจัดเส้นทางให้เหมาะกับเวลาของคุณ</p>
+            <a class="button" href="places.html">ดูแหล่งท่องเที่ยว</a>
+        </section>
+    </main>
+
+    <footer>
+        <p>ธนัญชัย นุชเกษม 008 | ใบงานฝึกปฏิบัติการสร้างเว็บไซต์ทางธุรกิจ</p>
+    </footer>
+
+    <!-- JavaScript ควบคุมสไลด์ -->
+    <script>
+        let slideIndex = 0;
+
+        const slides = document.getElementsByClassName("slide");
+        const dots = document.getElementsByClassName("dot");
+
+        function showSlide(n) {
+
+            slideIndex = (n + slides.length) % slides.length;
+
+            for (let i = 0; i < slides.length; i++) {
+                slides[i].classList.remove("active");
+                dots[i].classList.remove("active");
+            }
+
+            slides[slideIndex].classList.add("active");
+            dots[slideIndex].classList.add("active");
+        }
+
+        function changeSlide(n) {
+            showSlide(slideIndex + n);
+        }
+
+        function currentSlide(n) {
+            showSlide(n);
+        }
+
+        // เลื่อนรูปภาพอัตโนมัติทุก 3 วินาที
+        setInterval(function() {
+            changeSlide(1);
+        }, 3000);
+    </script>
+
+</body>
+</html>

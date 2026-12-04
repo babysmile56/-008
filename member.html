@@ -1,0 +1,338 @@
+
+<!doctype html>
+<html lang="th">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ระบบสมาชิก | เที่ยวบ้านเรา</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .member-container {
+            max-width: 450px;
+            margin: 40px auto;
+            padding: 25px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.12);
+        }
+
+        .member-container h1 {
+            text-align: center;
+            color: #003E19;
+        }
+
+        .member-container input {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0 15px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 16px;
+        }
+
+        .member-container label {
+            font-weight: bold;
+        }
+
+        .member-container button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 10px;
+            border: none;
+            border-radius: 6px;
+            background: #028C6A;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .member-container button:hover {
+            background: #003E19;
+        }
+
+        .switch {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .switch a {
+            color: #028C6A;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .message {
+            text-align: center;
+            margin-top: 15px;
+            color: #003E19;
+        }
+
+        #registerForm,
+        #loginForm,
+        #welcomeBox {
+            display: none;
+        }
+
+        #welcomeBox {
+            text-align: center;
+        }
+
+        #welcomeBox h2 {
+            color: #028C6A;
+        }
+
+        .back-home {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .back-home a {
+            color: #028C6A;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <p class="site-name">เที่ยวบ้านเรา</p>
+
+        <nav aria-label="เมนูหลัก">
+            <ul>
+                <li><a href="index.html">หน้าแรก</a></li>
+                <li><a href="places.html">ที่เที่ยว</a></li>
+                <li><a href="food.html">อาหาร</a></li>
+                <li><a href="plan.html">วางแผนเที่ยว</a></li>
+                <li><a href="travel.html">ข้อมูลการเดินทาง</a></li>
+                <li><a href="member.html">สมาชิก</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- สมัครสมาชิก -->
+        <div class="member-container" id="registerForm">
+
+            <h1>สมัครสมาชิก</h1>
+
+            <form onsubmit="register(event)">
+
+                <label>ชื่อ-นามสกุล</label>
+                <input type="text" id="fullname"
+                       placeholder="กรอกชื่อ-นามสกุล" required>
+
+                <label>ชื่อผู้ใช้</label>
+                <input type="text" id="username"
+                       placeholder="กรอกชื่อผู้ใช้" required>
+
+                <label>อีเมล</label>
+                <input type="email" id="regEmail"
+                       placeholder="กรอกอีเมล" required>
+
+                <label>รหัสผ่าน</label>
+                <input type="password" id="regPassword"
+                       placeholder="กรอกรหัสผ่าน" required minlength="6">
+
+                <label>ยืนยันรหัสผ่าน</label>
+                <input type="password" id="confirmPassword"
+                       placeholder="ยืนยันรหัสผ่าน" required minlength="6">
+
+                <button type="submit">สมัครสมาชิก</button>
+
+            </form>
+
+            <p class="switch">
+                มีบัญชีแล้ว?
+                <a onclick="showLogin()">เข้าสู่ระบบ</a>
+            </p>
+
+            <p class="message" id="registerMessage"></p>
+
+        </div>
+
+
+        <!-- เข้าสู่ระบบ -->
+        <div class="member-container" id="loginForm">
+
+            <h1>เข้าสู่ระบบ</h1>
+
+            <form onsubmit="login(event)">
+
+                <label>อีเมล</label>
+                <input type="email" id="loginEmail"
+                       placeholder="กรอกอีเมล" required>
+
+                <label>รหัสผ่าน</label>
+                <input type="password" id="loginPassword"
+                       placeholder="กรอกรหัสผ่าน" required>
+
+                <button type="submit">เข้าสู่ระบบ</button>
+
+            </form>
+
+            <p class="switch">
+                ยังไม่มีบัญชี?
+                <a onclick="showRegister()">สมัครสมาชิก</a>
+            </p>
+
+            <p class="message" id="loginMessage"></p>
+
+        </div>
+
+
+        <!-- หน้าสมาชิก -->
+        <div class="member-container" id="welcomeBox">
+
+            <h1>ยินดีต้อนรับ</h1>
+
+            <h2 id="welcomeName"></h2>
+
+            <p>คุณเข้าสู่ระบบเว็บไซต์เที่ยวบ้านเราเรียบร้อยแล้ว</p>
+
+            <button onclick="logout()">ออกจากระบบ</button>
+
+            <div class="back-home">
+                <a href="index.html">กลับสู่หน้าแรก</a>
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <footer>
+        <p>ธนัญชัย นุชเกษม 008 | ใบงานฝึกปฏิบัติการสร้างเว็บไซต์ทางธุรกิจ</p>
+    </footer>
+
+
+    <!-- JavaScript ระบบสมาชิก -->
+    <script>
+
+        function showRegister() {
+            document.getElementById("registerForm").style.display = "block";
+            document.getElementById("loginForm").style.display = "none";
+            document.getElementById("welcomeBox").style.display = "none";
+        }
+
+        function showLogin() {
+            document.getElementById("registerForm").style.display = "none";
+            document.getElementById("loginForm").style.display = "block";
+            document.getElementById("welcomeBox").style.display = "none";
+        }
+
+        function register(event) {
+            event.preventDefault();
+
+            let fullname = document.getElementById("fullname").value.trim();
+            let username = document.getElementById("username").value.trim();
+            let email = document.getElementById("regEmail").value.trim().toLowerCase();
+            let password = document.getElementById("regPassword").value;
+            let confirmPassword = document.getElementById("confirmPassword").value;
+
+            let users = JSON.parse(localStorage.getItem("members")) || [];
+
+            if (password !== confirmPassword) {
+                document.getElementById("registerMessage").innerText =
+                    "รหัสผ่านไม่ตรงกัน กรุณาตรวจสอบอีกครั้ง";
+                return;
+            }
+
+            if (users.some(user => user.email === email)) {
+                document.getElementById("registerMessage").innerText =
+                    "อีเมลนี้สมัครสมาชิกแล้ว";
+                return;
+            }
+
+            let newUser = {
+                fullname: fullname,
+                username: username,
+                email: email,
+                password: password
+            };
+
+            users.push(newUser);
+
+            localStorage.setItem("members", JSON.stringify(users));
+
+            alert("สมัครสมาชิกสำเร็จ กรุณาเข้าสู่ระบบ");
+
+            document.querySelector("#registerForm form").reset();
+            document.getElementById("registerMessage").innerText = "";
+
+            document.getElementById("loginEmail").value = email;
+            showLogin();
+        }
+
+
+        function login(event) {
+            event.preventDefault();
+
+            let email = document.getElementById("loginEmail").value.trim().toLowerCase();
+            let password = document.getElementById("loginPassword").value;
+
+            let users = JSON.parse(localStorage.getItem("members")) || [];
+
+            let user = users.find(function(member) {
+                return member.email === email &&
+                       member.password === password;
+            });
+
+            if (user) {
+                localStorage.setItem("currentMember", JSON.stringify(user));
+                showWelcome();
+            } else {
+                document.getElementById("loginMessage").innerText =
+                    "อีเมลหรือรหัสผ่านไม่ถูกต้อง";
+            }
+        }
+
+
+        function showWelcome() {
+            let user = JSON.parse(localStorage.getItem("currentMember"));
+
+            if (!user) {
+                showLogin();
+                return;
+            }
+
+            document.getElementById("registerForm").style.display = "none";
+            document.getElementById("loginForm").style.display = "none";
+            document.getElementById("welcomeBox").style.display = "block";
+
+            document.getElementById("welcomeName").innerText =
+                user.fullname;
+        }
+
+
+        function logout() {
+            localStorage.removeItem("currentMember");
+
+            document.getElementById("loginEmail").value = "";
+            document.getElementById("loginPassword").value = "";
+            document.getElementById("loginMessage").innerText = "";
+
+            alert("ออกจากระบบเรียบร้อยแล้ว");
+
+            showLogin();
+        }
+
+
+        // ตรวจสอบสถานะสมาชิกเมื่อเปิดหน้าเว็บ
+        window.onload = function() {
+            let currentMember = localStorage.getItem("currentMember");
+
+            if (currentMember) {
+                showWelcome();
+            } else {
+                showRegister();
+            }
+        };
+
+    </script>
+
+</body>
+</html>
